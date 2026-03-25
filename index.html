@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paleta de Cores — DSM Fatec Jacareí</title>
+  <style>
+    :root{--bg:#fff;--surface:#f9fafb;--text:#111;--muted:#555;--border:#e5e7eb;--blue:#5a51e0}
+    @media(prefers-color-scheme:dark){:root{--bg:#0f0f1a;--surface:#1a1a2e;--text:#eaeaea;--muted:#9ca3af;--border:#2d2d4a}}
+    *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding:48px 24px}
+    .container{max-width:900px;margin:0 auto}
+    h1{font-size:2.2rem;font-weight:700;margin-bottom:.5rem}
+    .sub{color:var(--muted);margin-bottom:3rem;border-bottom:1px solid var(--border);padding-bottom:1.5rem}
+    h2{font-size:.9rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin:3rem 0 1.5rem}
+    
+    /* Círculo de cores */
+    .circle-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+    .color-swatch{width:80px;text-align:center}
+    .swatch-circle{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;border:1px solid rgba(0,0,0,.1)}
+    .swatch-name{font-size:.72rem;font-weight:600}
+    .swatch-hex{font-size:.68rem;color:var(--muted);font-family:monospace}
+
+    /* Rampas de cor */
+    .ramp{display:flex;border-radius:10px;overflow:hidden;margin-bottom:1rem}
+    .ramp-stop{flex:1;padding:12px 4px;text-align:center;font-size:.65rem;font-weight:600}
+
+    /* Contraste WCAG */
+    .contrast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .contrast-card{border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+    .contrast-ratio{font-size:1.4rem;font-weight:700}
+    .contrast-level{font-size:.72rem;font-weight:700;text-transform:uppercase}
+    .contrast-desc{font-size:.72rem;opacity:.8}
+
+    /* Dark mode demo */
+    .mode-compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media(max-width:600px){.mode-compare{grid-template-columns:1fr}}
+    .mode-card{border-radius:12px;padding:1.5rem;border:1px solid}
+    .mode-light{background:#fff;border-color:#e5e7eb;color:#111}
+    .mode-dark{background:#0f0f1a;border-color:#2d2d4a;color:#eaeaea}
+
+    /* Paletas harmônicas */
+    .palette-row{display:flex;gap:6px;margin-bottom:.75rem;border-radius:8px;overflow:hidden}
+    .pal-stop{flex:1;height:48px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Teoria das Cores para UI</h1>
+  <p class="sub">ISW031 — Design Digital · DSM Fatec Jacareí</p>
+
+  <!-- Círculo cromático -->
+  <h2>Círculo Cromático — Cores Primárias, Secundárias e Terciárias</h2>
+  <div class="circle-row">
+    <div class="color-swatch"><div class="swatch-circle" style="background:#E53E3E"></div><div class="swatch-name">Vermelho</div><div class="swatch-hex">#E53E3E</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#E07B39"></div><div class="swatch-name">Laranja</div><div class="swatch-hex">#E07B39</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#ECC94B"></div><div class="swatch-name">Amarelo</div><div class="swatch-hex">#ECC94B</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#38A169"></div><div class="swatch-name">Verde</div><div class="swatch-hex">#38A169</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#3182CE"></div><div class="swatch-name">Azul</div><div class="swatch-hex">#3182CE</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#805AD5"></div><div class="swatch-name">Violeta</div><div class="swatch-hex">#805AD5</div></div>
+    <div class="color-swatch"><div class="swatch-circle" style="background:#D53F8C"></div><div class="swatch-name">Rosa</div><div class="swatch-hex">#D53F8C</div></div>
+  </div>
+
+  <!-- Rampa de cor -->
+  <h2>Rampa de Cor — Azul (do mais claro ao mais escuro)</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Rampas definem variações de uma mesma cor para fundos, bordas, texto e estados hover.</p>
+  <div class="ramp">
+    <div class="ramp-stop" style="background:#EBF8FF;color:#2b6cb0">50</div>
+    <div class="ramp-stop" style="background:#BEE3F8;color:#2b6cb0">100</div>
+    <div class="ramp-stop" style="background:#90CDF4;color:#2b6cb0">200</div>
+    <div class="ramp-stop" style="background:#63B3ED;color:#1a365d">300</div>
+    <div class="ramp-stop" style="background:#4299E1;color:#fff">400</div>
+    <div class="ramp-stop" style="background:#3182CE;color:#fff">500</div>
+    <div class="ramp-stop" style="background:#2B6CB0;color:#fff">600</div>
+    <div class="ramp-stop" style="background:#2C5282;color:#fff">700</div>
+    <div class="ramp-stop" style="background:#2A4365;color:#fff">800</div>
+    <div class="ramp-stop" style="background:#1A365D;color:#fff">900</div>
+  </div>
+
+  <!-- Contraste WCAG -->
+  <h2>Acessibilidade — Contraste WCAG 2.1</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Mínimo: 4.5:1 para texto normal (AA) · 3:1 para texto grande · 7:1 para AAA</p>
+  <div class="contrast-grid">
+    <div class="contrast-card" style="background:#fff;color:#111;border:1px solid #e5e7eb">
+      <div class="contrast-ratio">21:1</div>
+      <div class="contrast-level" style="color:#22c55e">AAA</div>
+      <div class="contrast-desc">#111 em fundo branco</div>
+    </div>
+    <div class="contrast-card" style="background:#3182CE;color:#fff">
+      <div class="contrast-ratio">4.6:1</div>
+      <div class="contrast-level" style="color:#a7f3d0">AA</div>
+      <div class="contrast-desc">Branco em azul 500</div>
+    </div>
+    <div class="contrast-card" style="background:#ECC94B;color:#111">
+      <div class="contrast-ratio">9.1:1</div>
+      <div class="contrast-level" style="color:#166534">AAA</div>
+      <div class="contrast-desc">#111 em amarelo</div>
+    </div>
+    <div class="contrast-card" style="background:#ECC94B;color:#fff;border:1px solid #ccc">
+      <div class="contrast-ratio">2.3:1</div>
+      <div class="contrast-level" style="color:#991b1b">✗ Falha</div>
+      <div class="contrast-desc">Branco em amarelo</div>
+    </div>
+  </div>
+
+  <!-- Harmonias de cor -->
+  <h2>Harmonias de Cor</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem"><strong>Monocromática</strong> — variações da mesma cor</p>
+  <div class="palette-row"><div class="pal-stop" style="background:#EBF8FF"></div><div class="pal-stop" style="background:#90CDF4"></div><div class="pal-stop" style="background:#3182CE"></div><div class="pal-stop" style="background:#2B6CB0"></div><div class="pal-stop" style="background:#1A365D"></div></div>
+  <p style="font-size:.85rem;color:var(--muted);margin:.75rem 0"><strong>Análoga</strong> — cores vizinhas no círculo</p>
+  <div class="palette-row"><div class="pal-stop" style="background:#3182CE"></div><div class="pal-stop" style="background:#805AD5"></div><div class="pal-stop" style="background:#D53F8C"></div><div class="pal-stop" style="background:#E53E3E"></div><div class="pal-stop" style="background:#E07B39"></div></div>
+  <p style="font-size:.85rem;color:var(--muted);margin:.75rem 0"><strong>Complementar</strong> — cores opostas no círculo</p>
+  <div class="palette-row"><div class="pal-stop" style="background:#3182CE"></div><div class="pal-stop" style="background:#63B3ED"></div><div class="pal-stop" style="background:#F7FAFC"></div><div class="pal-stop" style="background:#ED8936"></div><div class="pal-stop" style="background:#C05621"></div></div>
+
+  <!-- Dark mode -->
+  <h2>Dark Mode — Cores Adaptadas</h2>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">No dark mode, o fundo escuro exige cores de menor saturação e maior brilho para manter o contraste.</p>
+  <div class="mode-compare">
+    <div class="mode-card mode-light">
+      <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#3182ce;margin-bottom:.75rem">Light Mode</p>
+      <p style="font-size:.9rem;margin-bottom:.5rem">Fundo: <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.8rem">#ffffff</code></p>
+      <p style="font-size:.9rem;margin-bottom:.5rem">Texto: <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.8rem">#111827</code></p>
+      <p style="font-size:.9rem">Primária: <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.8rem">#3182CE</code></p>
+    </div>
+    <div class="mode-card mode-dark">
+      <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#63b3ed;margin-bottom:.75rem">Dark Mode</p>
+      <p style="font-size:.9rem;margin-bottom:.5rem">Fundo: <code style="background:#1a2035;padding:2px 6px;border-radius:4px;font-size:.8rem">#0f0f1a</code></p>
+      <p style="font-size:.9rem;margin-bottom:.5rem">Texto: <code style="background:#1a2035;padding:2px 6px;border-radius:4px;font-size:.8rem">#f9fafb</code></p>
+      <p style="font-size:.9rem">Primária: <code style="background:#1a2035;padding:2px 6px;border-radius:4px;font-size:.8rem">#63B3ED</code></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
